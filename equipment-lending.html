@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Lending System | Sohag Ahmed</title>
+  <meta name="description" content="A digital equipment lending and management system designed for Goodenough College, covering student borrowing, reception oversight and item-level returns.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .project-hero { background: var(--primary-color); color: #fff; padding: 76px 20px 68px; text-align: center; }
+    .project-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.5rem); margin: 12px 0; }
+    .project-hero p { max-width: 780px; margin: 0 auto; color: rgba(255,255,255,.86); line-height: 1.8; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 700; opacity: .8; }
+    .status-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 25px; }
+    .status-pill { border: 1px solid rgba(255,255,255,.35); border-radius: 30px; padding: 8px 14px; font-size: .82rem; }
+    .intro-grid, .workflow-grid, .feature-grid, .future-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 20px; }
+    .info-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.035); }
+    .info-card h3 { color: var(--primary-color); margin: 0 0 10px; }
+    .info-card p, .info-card li { color: var(--text-light); line-height: 1.7; }
+    .step-number { color: var(--accent-color); font-weight: 700; letter-spacing: 1px; font-size: .8rem; }
+    .tech-tags { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .tech-tags span { background:#eef4f0; color:var(--primary-color); border-radius:20px; padding:7px 12px; font-size:.82rem; font-weight:600; }
+    .workflow-list { padding-left:20px; color:var(--text-light); line-height:1.8; }
+    .workflow-list li { margin-bottom:8px; }
+    .callout { border-left:4px solid var(--accent-color); background:#f4f7f5; padding:20px 24px; border-radius:0 10px 10px 0; line-height:1.8; }
+    .back-link { display:inline-block; margin-top:24px; color:#fff; text-decoration:underline; }
+    @media(max-width:600px) { .project-hero { padding:58px 18px; } .info-card { padding:20px; } }
+  </style>
+</head>
+<body>
+  <header class="project-hero">
+    <div class="container">
+      <div class="eyebrow">Selected Project · Goodenough College</div>
+      <h1>Digital Equipment Lending &amp; Management System</h1>
+      <p>A web-based system designed to make equipment borrowing and returns easier for residents while giving reception teams a shared, auditable view of activity across both college receptions.</p>
+      <div class="status-line">
+        <span class="status-pill">Built and tested</span>
+        <span class="status-pill">Google Apps Script + Sheets</span>
+        <span class="status-pill">Mobile-friendly student portal</span>
+      </div>
+      <a class="back-link" href="index.html#projects">← Back to portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section-padding">
+      <h2 class="section-title">The challenge</h2>
+      <p class="intro-text" style="max-width:900px;margin:0 auto 30px;text-align:center;">Equipment lending across two reception locations needs a reliable way to record who has borrowed items, where the loan was issued, what remains outstanding and whether items have been returned. The system was designed to replace fragmented manual tracking with one central digital register and a straightforward student-facing process.</p>
+      <div class="intro-grid">
+        <article class="info-card">
+          <h3>Student self-service</h3>
+          <p>Residents access the portal from a QR code using a mobile browser. No app installation is required.</p>
+        </article>
+        <article class="info-card">
+          <h3>Two-reception coordination</h3>
+          <p>Room-number prefixes automatically assign loans to London House (LH) or William Goodenough House (WGH).</p>
+        </article>
+        <article class="info-card">
+          <h3>Accountable records</h3>
+          <p>Borrowing, returns and key staff actions are recorded in a central Google Sheets database with an audit log.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-light section-padding">
+      <div class="container">
+        <h2 class="section-title">How the system works</h2>
+        <div class="workflow-grid">
+          <article class="info-card">
+            <div class="step-number">01 · BORROW</div>
+            <h3>Student records a loan</h3>
+            <ol class="workflow-list">
+              <li>The student opens the portal and enters their full name and room number.</li>
+              <li>They describe the equipment in free text, including multiple items where needed.</li>
+              <li>The room prefix previews the assigned reception: 2xxx for LH, and 5xxx or 6xxx for WGH.</li>
+              <li>On submission, the server validates the entry, checks for a recent duplicate, creates a loan ID and records the server timestamp.</li>
+            </ol>
+          </article>
+          <article class="info-card">
+            <div class="step-number">02 · MONITOR</div>
+            <h3>Reception oversees activity</h3>
+            <ol class="workflow-list">
+              <li>Both receptions use a shared central register.</li>
+              <li>The dashboard summarises active loans, items on loan, returns today and overdue records.</li>
+              <li>Staff can search and filter by student, room, equipment, reception, status and history period.</li>
+              <li>Filtered records can be exported as a CSV file for further review.</li>
+            </ol>
+          </article>
+          <article class="info-card">
+            <div class="step-number">03 · RETURN</div>
+            <h3>Student returns all or selected items</h3>
+            <ol class="workflow-list">
+              <li>The student enters their room number to find active loans.</li>
+              <li>For multi-item loans, each outstanding item can be selected separately.</li>
+              <li>The server records partial or full returns without deleting the original loan record.</li>
+              <li>Return timestamps and item-level notes preserve the history of the transaction.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section-padding">
+      <h2 class="section-title">Core functionality</h2>
+      <div class="feature-grid">
+        <article class="info-card"><h3>Automated reception routing</h3><p>Room-number prefix mapping assigns each borrowing record to LH or WGH, reducing manual allocation.</p></article>
+        <article class="info-card"><h3>Duplicate submission check</h3><p>A 60-second check helps prevent the same room and equipment description from being recorded twice in quick succession.</p></article>
+        <article class="info-card"><h3>Partial returns</h3><p>Where several items are borrowed together, individual items can be returned separately while the remaining items stay active.</p></article>
+        <article class="info-card"><h3>Central dashboard</h3><p>Reception teams can review current and historical records through one searchable operational view.</p></article>
+        <article class="info-card"><h3>Audit trail</h3><p>Key events, including new loans, completed or partial returns and CSV exports, are written to an audit log.</p></article>
+        <article class="info-card"><h3>Operational reporting</h3><p>Summary indicators, configurable overdue thresholds and filtered CSV export support follow-up and reporting.</p></article>
+      </div>
+      <div class="tech-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Google Apps Script</span><span>Google Sheets</span><span>LockService</span>
+      </div>
+    </section>
+
+    <section class="bg-light section-padding">
+      <div class="container">
+        <h2 class="section-title">System design and data handling</h2>
+        <div class="intro-grid">
+          <article class="info-card"><h3>Student portal</h3><p>Mobile-friendly borrowing and return interfaces, with a focused confirmation screen after a successful loan submission.</p></article>
+          <article class="info-card"><h3>Reception dashboard</h3><p>A staff-facing view of the central register, with KPI summaries, filters, history and CSV export.</p></article>
+          <article class="info-card"><h3>Central data store</h3><p>The Google Sheets database is organised into Loans, Audit_Log and Settings sheets. Script locking helps protect write operations from concurrent submissions.</p></article>
+        </div>
+        <div class="callout" style="margin-top:24px;"><strong>Design principle:</strong> loan records are retained as history. Returns update the existing record and add item-level notes rather than deleting the original transaction.</div>
+      </div>
+    </section>
+
+    <section class="container section-padding">
+      <h2 class="section-title">Current status and next steps</h2>
+      <div class="intro-grid">
+        <article class="info-card">
+          <h3>Built and tested</h3>
+          <ul class="workflow-list">
+            <li>Student borrowing portal and confirmation view</li>
+            <li>Automatic LH / WGH reception assignment</li>
+            <li>Central register and staff dashboard</li>
+            <li>Search, filters, summary indicators and CSV export</li>
+            <li>Full and partial item returns</li>
+            <li>Server-side validation, locking and audit events</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>Planned enhancements</h3>
+          <ul class="workflow-list">
+            <li>Stronger resident identity verification, such as College SSO</li>
+            <li>Enforced role-based access for staff dashboard functions</li>
+            <li>Automated overdue reminders and notifications</li>
+            <li>Wider operational rollout with QR signage at both receptions</li>
+          </ul>
+        </article>
+      </div>
+      <p class="intro-text" style="max-width:900px;margin:28px auto 0;text-align:center;">The system has been technically deployed and tested, with wider operational use still to be introduced. The next phase is focused on access governance, identity assurance and operational rollout.</p>
+    </section>
+
+    <section class="bg-light section-padding">
+      <div class="container" style="text-align:center;">
+        <h2 class="section-title">What this project demonstrates</h2>
+        <p class="intro-text" style="max-width:850px;margin:0 auto;">This project brought together process improvement, service design and practical application development. It demonstrates my approach to translating a day-to-day operational problem into a working digital workflow, while considering data integrity, accountability, usability and future implementation.</p>
+        <a href="index.html#projects" class="btn btn-primary" style="margin-top:24px;">Return to portfolio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p>Open to discussing operational improvement, digital systems and new opportunities.</p>
+      <div style="display:flex;justify-content:center;gap:15px;margin-bottom:20px;">
+        <a href="mailto:ahmed.sohag@outlook.com" class="btn btn-primary">Email Me</a>
+        <a href="https://www.linkedin.com/in/sohagahmedkingstonuniversity/" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top:0;border-color:#fff;color:#fff;">LinkedIn Profile</a>
+      </div>
+      <p class="copyright">© 2026 Sohag Ahmed. Built from scratch with HTML &amp; CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>
