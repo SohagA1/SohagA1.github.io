@@ -25,6 +25,11 @@
     .workflow-list { padding-left:20px; color:var(--text-light); line-height:1.8; }
     .workflow-list li { margin-bottom:8px; }
     .callout { border-left:4px solid var(--accent-color); background:#f4f7f5; padding:20px 24px; border-radius:0 10px 10px 0; line-height:1.8; }
+    .screenshot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; margin-top:28px; }
+    .screenshot-card { background:#fff; border:1px solid #e8e8e8; border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.05); }
+    .screenshot-card img { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:contain; background:#f3f5f7; }
+    .screenshot-card figcaption { padding:16px 18px; color:var(--text-light); line-height:1.6; }
+    .screenshot-card figcaption strong { display:block; color:var(--primary-color); margin-bottom:4px; }
     .back-link { display:inline-block; margin-top:24px; color:#fff; text-decoration:underline; }
     @media(max-width:600px) { .project-hero { padding:58px 18px; } .info-card { padding:20px; } }
   </style>
@@ -98,6 +103,23 @@
               <li>Return timestamps and item-level notes preserve the history of the transaction.</li>
             </ol>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-light section-padding">
+      <div class="container">
+        <h2 class="section-title">System screenshots</h2>
+        <p class="intro-text" style="max-width:800px;margin:0 auto;text-align:center;">A look at the student-facing borrowing experience and the reception team's operational dashboard.</p>
+        <div class="screenshot-grid">
+          <figure class="screenshot-card">
+            <img src="equipment-student-portal.jpeg" alt="Student equipment borrowing portal showing the loan submission form" loading="lazy">
+            <figcaption><strong>Student borrowing portal</strong>Residents can submit equipment loans from a mobile browser, without installing an app.</figcaption>
+          </figure>
+          <figure class="screenshot-card">
+            <img src="equipment-dashboard.jpg" alt="Reception equipment lending dashboard showing loan records and operational summaries" loading="lazy">
+            <figcaption><strong>Reception staff dashboard</strong>Staff can monitor active loans, search records, track returns and export filtered data.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
